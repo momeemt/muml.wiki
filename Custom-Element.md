@@ -20,7 +20,7 @@ type
     nest1_field2: nest2
   
   newElement = ref object of mumlRootObj
-    field1: int
+    field1: Animation[int]
     field2: string
     field3: nest1
 
@@ -31,7 +31,7 @@ mumlBuilder(newElement)
 
 ```nim
 let newElementMuml = %* {
-  "field1": 10,
+  "field1": [1, 2, 3],
   "field2": "hello!",
   "field3": {
     "nest1_field1": 2.5,
@@ -43,7 +43,7 @@ let newElementMuml = %* {
 }
 
 echo newElement(parse_newElement(newElementMuml))[]
-# => (field1: 10, field2: "hello!", field3: (nest1_field1: 2.5, nest1_field2: (nest2_field1: 10, nest2_field2: me1)), default_content: "")
+# => (field1: @[1, 2, 3], field2: "hello!", field3: (nest1_field1: 2.5, nest1_field2: (nest2_field1: 10, nest2_field2: me1)), default_content: "")
 ```
 
 
@@ -54,7 +54,7 @@ echo newElement(parse_newElement(newElementMuml))[]
 int, int8, float, string, enum
 ```
 
-## Animation
+### Animation
 動的配列`seq[T]`型の別名である、`Animation[T]`型を提供しています。  
 Custom Elementが持つフィールドのうち、フレーム再生により値が変化するものは`Animation`型で包む必要があります。  
 
