@@ -1,0 +1,1 @@
+Deserializerは、built-in ElementとCustom Elementを統合して1つのデシアライザを生成します。
