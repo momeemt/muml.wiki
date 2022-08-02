@@ -19,7 +19,7 @@ type
     nest1_field1: float
     nest1_field2: nest2
   
-  newElement = ref object of mumlRootObj
+  newElement = ref object of mumlRootElement
     field1: Animation[int]
     field2: string
     field3: nest1
@@ -60,7 +60,7 @@ Custom Elementが持つフィールドのうち、フレーム再生により値
 
 ## マクロの詳細
 `mumlBuilder`マクロは大きく分けて2つの仕事をします。  
-1つ目は与えられた型を解析して`deserializerMap`を作成すること、2つ目はマップを用いてCustom Elementのパーザを生成することです。先ほどの`newElement`型のマップは以下のように出力されます。
+1つ目は与えられた型を解析してdeserializeルールを作成すること、2つ目はルールを用いてCustom Elementのパーザを生成することです。先ほどの`newElement`型のルールは以下のように出力されます。
 
 ```json
 {
@@ -79,7 +79,7 @@ Custom Elementが持つフィールドのうち、フレーム再生により値
 }
 ```
 
-今後はDeserializerを生成するマクロを実装するため意識する必要はなくなる予定ですが、出力されるパーザは`parse_xxx`（`newElement`型の場合は`parse_newElement`）プロシージャと命名されます。  
+出力されるパーザは`parse_xxx`（`newElement`型の場合は`parse_newElement`）プロシージャと命名されます。  
 せっかくなので出力されるプロシージャも眺めてみます（変数名は環境によって異なる場合があります）。
 
 ```nim
