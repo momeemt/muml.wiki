@@ -57,3 +57,57 @@ int, int8, float, string, enum
 ## Animation
 動的配列`seq[T]`型の別名である、`Animation[T]`型を提供しています。  
 Custom Elementが持つフィールドのうち、フレーム再生により値が変化するものは`Animation`型で包む必要があります。  
+
+## マクロの詳細
+`mumlBuilder`マクロは大きく分けて2つの仕事をします。  
+1つ目は与えられた型を解析して`deserializerMap`を作成すること、2つ目はマップを用いてCustom Elementのパーザを生成することです。先ほどの`newElement`型のマップは以下のように出力されます。
+
+```json
+{
+  "type": "newElement",
+  "@field1": "int",
+  "field2": "string",
+  "field3": {
+    "type": "nest1",
+    "nest1_field1": "float",
+    "nest1_field2": {
+      "type": "nest2",
+      "nest2_field1": "int8",
+      "nest2_field2": "enum:myEnum"
+    }
+  }
+}
+```
+
+今後はDeserializerを生成するマクロを実装するため意識する必要はなくなる予定ですが、出力されるパーザは`parse_xxx`（`newElement`型の場合は`parse_newElement`）プロシージャと命名されます。  
+せっかくなので出力されるプロシージャも眺めてみます（変数名は環境によって異なる場合があります）。
+
+```nim
+proc parse_newElement(muml`gensym17: mumlNode): mumlRootElement =
+  var resultElement_627027 = newElement()
+  for key_627027, val_627027 in pairs(muml`gensym17):
+    case key_627027
+    of "field1":
+      for jsonArrayElement`gensym18 in items(val_627027):
+        add(resultElement_627027.field1, getInt(jsonArrayElement`gensym18, 0))
+    of "field2":
+      resultElement_627027.field2 = removeDoubleQuotation(getStr(val_627027, ""))
+    of "field3":
+      var resultElement_919749 = nest1()
+      for key_919749, val_919749 in pairs(val_627027):
+        case key_919749
+        of "nest1_field1":
+          resultElement_919749.nest1_field1 = getFloat(val_919749, 0.0)
+        of "nest1_field2":
+          var resultElement_353555 = nest2()
+          for key_353555, val_353555 in pairs(val_919749):
+            case key_353555
+            of "nest2_field1":
+              resultElement_353555.nest2_field1 = int8(getInt(val_353555, 0))
+            of "nest2_field2":
+              resultElement_353555.nest2_field2 = parseEnum(
+                  removeDoubleQuotation(getStr(val_353555, "")))
+          resultElement_919749.nest1_field2 = resultElement_353555
+      resultElement_627027.field3 = resultElement_919749
+  result = resultElement_627027
+```
