@@ -59,6 +59,9 @@ int, int8, float, string, enum
 Custom Elementが持つフィールドのうち、フレーム再生により値が変化するものは`Animation`型で包む必要があります。  
 
 ## マクロの詳細
+
+![IMG_BFC2E900446A-1](https://user-images.githubusercontent.com/43488453/182279732-b5f0212f-73e9-4e38-8567-6d5817f6c0bf.jpeg)
+
 `mumlBuilder`マクロは大きく分けて2つの仕事をします。  
 1つ目は与えられた型を解析してdeserializeルールを作成すること、2つ目はルールを用いてCustom Elementのパーザを生成することです。先ほどの`newElement`型のルールは以下のように出力されます。
 
