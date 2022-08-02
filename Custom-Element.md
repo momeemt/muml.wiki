@@ -60,7 +60,7 @@ Custom Elementが持つフィールドのうち、フレーム再生により値
 
 ## マクロの詳細
 
-![IMG_BFC2E900446A-1](https://user-images.githubusercontent.com/43488453/182279732-b5f0212f-73e9-4e38-8567-6d5817f6c0bf.jpeg)
+![IMG_9FF2DD1AF91C-1](https://user-images.githubusercontent.com/43488453/182280094-b26e14d0-32b0-46f6-a830-6494017b7e82.jpeg)
 
 `mumlBuilder`マクロは大きく分けて2つの仕事をします。  
 1つ目は与えられた型を解析してdeserializeルールを作成すること、2つ目はルールを用いてCustom Elementのパーザを生成することです。先ほどの`newElement`型のルールは以下のように出力されます。
